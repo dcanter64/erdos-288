@@ -58,6 +58,7 @@ All computation is exact integer or exact rational arithmetic. REPRODUCE.md give
 
 * CYCLE1.md: the certified record of Cycle 1, assembled by the coordinator exclusively from the verifier certified cluster files, graded against the success criteria fixed in advance in CYCLE1_DESIGN.md.
 * CYCLE1_DESIGN.md: the design fixed before launch (clusters, agent allocation, success criteria in prize, expected, and floor tiers).
+* RESULTS-2026-11-20.md: the 2026-11-20 revisit of the disjoint case: the upper length bound L = o(b / log b), the uniform denominator cancellation bound, the L = 2 cofactor asymptotic, and the height estimate with the large prime factorization in aggregate form. Developed by GPT-6.2 Sol and independently verified by Meta Muse.
 * AUDIT-A.md: the audit of Nayak's note, including the whole note defect scan (items A-W1 to A-W7).
 * AUDIT-B.md and TARGET.md: the audit of Zeraoulia's note, lemma by lemma, and the campaign's repaired target statements with their status.
 * CENSUS0.md and CENSUS1.md: the census reproduction at the published cutoffs and the certified extension to b ≤ 20,000.
