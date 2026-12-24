@@ -1,0 +1,508 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=1in,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,xcolor,fancyhdr,verbatim}
+\definecolor{ink}{HTML}{153550}
+\definecolor{sea}{HTML}{006565}
+\usepackage[colorlinks=true,urlcolor=sea,citecolor=sea,linkcolor=sea,pdftitle={Pairs of harmonic intervals of total one or two}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{ink}Harmonic intervals of total one or two}
+\fancyhead[R]{\small\sffamily\color{sea}Erd\H os 288}
+\fancyfoot[L]{\small\sffamily Research draft \quad 24 December 2026}
+\fancyfoot[R]{\thepage}
+\setlength{\emergencystretch}{2em}
+\raggedbottom
+\clubpenalty=10000\widowpenalty=10000
+\newtheorem*{theorem}{Theorem}
+\newcommand{\sect}[1]{\section{\color{ink}#1}}
+\begin{document}
+\thispagestyle{plain}
+{\sffamily\color{sea}\small NUMBER THEORY \quad / \quad ERD\H OS PROBLEM 288 \hfill 24 DECEMBER 2026\par}
+\vspace{12pt}
+{\LARGE\bfseries\color{ink}Pairs of harmonic intervals of total one or two\par}
+\vspace{8pt}
+{\sffamily Research draft prepared by Codex at the direction of Dennis Canter\par}
+\bigskip
+\noindent\textbf{Abstract.}
+We give a computer-assisted classification of pairs of finite intervals of positive integers whose reciprocal sums add to one or two. At each total there are exactly three unordered pairs. The endpoints and lengths are unrestricted. A centered logarithmic estimate, two continued-fraction arguments and an effective specialization of a five-polynomial construction give fourth-power lower bounds for the distance of one interval sum from the target. Congruences at primes in the upper half of the lower interval's endpoint range then give an integer divided difference strictly between zero and one. The remaining finite ranges are certified by the exact program printed in the appendix.
+
+\sect{Statement and strategy}
+Write \(H(a,b)=\sum_{i=a}^b1/i\) for integers \(1\le a\le b\). In a pair, count each common term twice. Erd\H os and Graham \cite{eg} asked whether only finitely many pairs have integral total. We restrict the total and allow even coincident intervals.
+\begin{theorem}
+If \(H(a,b)+H(c,d)=m\in\{1,2\}\), the following table is exhaustive up to interchanging the intervals.
+\end{theorem}
+\begin{center}
+\begin{tabular}{cccc}
+\toprule
+Total & First interval & Second interval & Verification\\
+\midrule
+1 & $[2,2]$ & $[2,2]$ & $1/2+1/2$\\
+1 & $[2,3]$ & $[6,6]$ & $5/6+1/6$\\
+1 & $[3,6]$ & $[20,20]$ & $19/20+1/20$\\
+\midrule
+2 & $[1,1]$ & $[1,1]$ & $1+1$\\
+2 & $[1,2]$ & $[2,2]$ & $3/2+1/2$\\
+2 & $[1,3]$ & $[6,6]$ & $11/6+1/6$\\
+\bottomrule
+\end{tabular}
+\end{center}
+The intersecting case is elementary. In the disjoint case put \(b<c\). The upper sum equals the strictly positive deficit of the lower sum. A lower bound on that deficit limits \(d\), while integrality requires \(d\) to lie just below a multiple of \(p^2\) for every prime \(b/2<p\le b\) when \(b\) is large. We prove
+\[
+ |H(a,b)-m|>1/(1000b^4)
+ \quad (m=1,\ b\ge200\text{ or }m=2,\ b\ge1).
+ \tag{1}
+\]
+Sections 3--5 establish the local conditions and (1). Section 6 sharpens the gap on bounded ranges. Section 7 excludes \(b\ge10^8\), and Section 8 covers smaller \(b\). All logarithms are natural unless a base is indicated.
+\clearpage
+\sect{Relation to earlier work}
+The main distinction is between finiteness at a prescribed total and determination of the last possible exception. We use the following prior work and distinguish the scope of each comparison.
+
+\paragraph{Local restrictions.}
+Nayak \cite{nayak} classified intersections and proved the upper length and divisor restrictions. We reproduce those arguments. Zeraoulia \cite{zera} studies a singleton by congruences and smoothness. A singleton forces a single complementary denominator. With several upper terms the location of the multiple of each prime can vary, which produces the error term in (2).
+
+\paragraph{Approximation.}
+Lim and Steinerberger \cite{lim} construct approaches to one on a scale \(o(b^{-2})\) along a subsequence using rescaled convergents of \(e\). This is compatible with (1). We use their parity structure, then compare two Lambert denominator sequences. Continuable Intelligence \cite{ci} reports a second continued fraction involving \(\sinh(1)/6\), a counting bound and a total-one unit-fraction certificate for \(\log b\le10^{1000}\). Here the total-one argument instead compares convergents of \(\tanh(1/2)\) and \(\tanh(1)\). At two the transformed target is \((1+6/\sinh(2))/4\).
+
+\paragraph{Fixed and growing totals.}
+The five-polynomial argument in the Davis and OpenAI Codex project \cite{five} already gives eventual separation stronger in exponent than (1) at fixed total, including \(b^{-3-\epsilon}\) for fixed \(0<\epsilon<1\). Section 4 makes its parameters explicit for total two and reaches the resulting threshold from below. Write \(B=\log b\), \(L=\log B\). Davis and OpenAI Codex \cite{davis} give finiteness for \(m\le B\exp(-L^\theta)\), \(6/7<\theta<1\). Yuan and Gao \cite{yuan} propose the larger range \(m\le B\exp(-C L^{2/3})\) for a sufficiently large constant. Both ranges eventually include 1 and 2. Neither asymptotic statement by itself enumerates the exceptions.
+
+\paragraph{Endpoint size and counting.}
+Continuable Intelligence \cite{ci} uses prime-square residues and divided differences for polynomially comparable right endpoints. The Davis project \cite{scale} also uses prime progressions. We use explicit even orders two and four and short windows. The moment theorem in \cite{che} gives finiteness when \(100\log\log b\,\log c\le(\log b)^2\) in disjoint order. The spacing bounds in \cite{rus} count solutions on dyadic ranges with restricted upper length. Sparsity still permits isolated exceptions.
+
+\paragraph{Other exhaustive and formal results.}
+Yuan and Gao's formal singleton result \cite{yuan} covers arbitrary totals and placements, with no explicit last endpoint. The proposed seven-pair computation in \cite{che} permits every total through the smaller right endpoint \(10^{60}\). Our list agrees on the two totals in common. We need neither computation nor singleton theorem. No priority claim is made. The argument leaves the question of unrestricted totals unresolved.
+
+\sect{Local restrictions}
+We use Bertrand's postulate and the Sylvester--Schur theorem in the following form. A product of \(k\) consecutive integers all greater than \(k\) has a prime divisor greater than \(k\). A unique denominator of maximal positive \(p\)-adic valuation with coefficient prime to \(p\) precludes an integer sum, by clearing denominators and reducing modulo \(p\).
+
+\paragraph{Intersections.}
+Let the union be \([r,w]\), with \(k=w-r+1\). Its coefficients are 1 or 2. If \(k\ge2,\ w\ge3\) and \(r\le k\), an odd prime in \((w/2,w]\) lies in the union and divides exactly one term's denominator. Use 3 when \(w=3,4\). If \(r>k\), Sylvester--Schur supplies an odd prime greater than \(k\) with the same property. Both are impossible. A singleton gives \(2/r\). For union \([1,2]\) the coefficient of \(1/2\) must be two, so only \([1,2]\) paired with \([2,2]\) has a permitted total. This gives precisely the three intersecting rows.
+
+\paragraph{Disjoint intervals.}
+Henceforth \(1\le a\le b<c\le d\).
+
+Set \(s=d-c+1,\ \Delta=m-H(a,b)=H(c,d)\), and \(\Lambda_b=\operatorname{lcm}(1,\ldots,b)\). We use \(s<b\) and \(n\mid\Lambda_b\) for \(c\le n\le d\). Indeed, if \(c\le s\), Bertrand gives a prime in \((d/2,d]\) lying only in the upper interval. If \(c>s\ge b\), Sylvester's theorem on consecutive integers gives a prime factor larger than \(s\) among those \(s\) integers. Either is impossible since the prime divides exactly one denominator. Now an upper prime power larger than \(b\) would also divide just one denominator, contradicting integrality by the unique maximal valuation. Counting multiples of each prime power yields
+\[
+ c^s\le\prod_{n=c}^d n\le(s-1)!\Lambda_b .
+\]
+
+For \(b\ge100\), \(\log\Lambda_b\le1.5b\). Indeed \(\Lambda_n\) divides \(\Lambda_{\lceil n/2\rceil}\binom n{\lfloor n/2\rfloor}\), by the contribution of every prime power strictly above \(\lceil n/2\rceil\) up to \(n\) in the factorial valuations. Iterate and use \((2b+\lceil\log_2 b\rceil)\log 2<1.5 b\).
+
+If \(s\ge b/2\), then \(c/s<\exp(1.5b/s)\le e^3<21\). For \(b\ge1000\), there is a prime in \((c-1,(c-1)(1+1/21)]\), hence in the upper interval. Here we use Dusart \cite[Prop.~6.8]{dusart}, giving a prime above \(x\) and at most \(x(1+1/(25\log^2 x))\), for \(x=c-1>396738\) and a direct sieve from 1000 through 396738. For \(100\le b<1000\) the same sieve finds no prime-free run of \(\lceil b/2\rceil\) integers in \((b,22b]\). This covers the proposed upper interval since \(d<22s<22b\). Thus \(s<b/2\) for \(b\ge100\).
+
+For \(b\ge3000\) we have a prime \(P\in[4b/5,b]\). Apply the preceding prime bound at \(\lfloor4b/5\rfloor\), which is at least 1000. If \(a>P\), then \(H(a,b)<1/4\) and \(\Delta<1/2\), impossible. The prime \(P\) occurs alone in the lower block and must have exactly one multiple \(n=P h\) in the upper block. Since \(P^2>b\) and \(P h\mid\Lambda_b\), the cofactor \(h\) is invertible modulo \(P\). Multiplying the sum by \(P\) and reducing modulo \(P\) gives \(h\equiv-1\bmod P\). In particular \(d\ge P(P-1)>b^2/2\), so \(\Delta\le s/c<1/(b-1)\). This forces \(a\le b/2\) since otherwise \(H(a,b)\le2/b+\log 2\).
+
+The same reasoning now works for every prime \(b/2<p\le b\). Writing its upper multiple as \(d-j_p\) gives
+\[
+ d/p^2=N_p-\epsilon_p,\qquad N_p\in\mathbb Z,\qquad
+ \epsilon_p=(p-j_p)/p^2,\qquad 0\le j_p<s<p .
+ \tag{2}
+\]
+In particular \(0<\epsilon_p\le1/p<2/b\). We exploit the common sign in the finite check.
+
+\sect{Separation from two}
+We now work with a single interval \(1\le a\le b\), regardless of whether a complementary interval exists. In Sections 4 and 5 letters used for primes or lengths may be reused locally. We prove (1) first at two.
+
+The proof at two has two overlapping parts. The first works for \(L=\log\log b\ge2000\). The second covers \(b\le 10^{999\cdot10^{1000}}\), whose upper endpoint has \(L>2300\). All logarithms are natural.
+
+\subsection{Centered endpoint estimates}
+
+Suppose \(b\ge500\) and \(|H(a,b)-2|\le1/(1000b^4)\). Define
+\[
+ p=2b+1,\quad q=2a-1,\quad t=e^2,\quad x=p/q,\quad
+ X=6q^2+2,\quad Y=6pq,\quad Z=6p^2+2 .
+\]
+Then \(a\le b/2\), since otherwise \(H(a,b)\le1\). The lower integral estimate \(H(a,b)\ge\log((b+1)/a)\) gives \(a\ge(b+1)e^{-H(a,b)}\ge(b+1)(1-1/(1000b^4))/t>b/t\). In particular \(b/5\le q<b,\ q\ge100,\ p>2q\).
+
+Put \(R=\tfrac12\log(Z/X)\). We need
+\[
+ 3/40<q^4(2-R)<1/10 .
+\]
+For a direct verification, the increment of \(\tfrac12\log(j^2+j+1/3)\) from \(j-1\) to \(j\) is \(\operatorname{atanh}(r/(1+r^2/3))\) for \(r=1/j\). The derivative of \(r-\operatorname{atanh}(r/(1+r^2/3))\) is \(r^4/(9-3r^2+r^4)\). On \(0\le r\le1/50\) this bounds the difference between \(r^5/45\) and \(r^5/44\). Therefore
+\[
+ (a^{-4}-(b+1)^{-4})/180\le H(a,b)-R\le(a-1)^{-4}/176 .
+\]
+Multiply by \(q^4\), use \(q/a\ge200/101,\ q/(b+1)<1,\ q/(a-1)\le200/99\), and allow \(1/1000\) on each side. This proves the estimate.
+
+The exponential series gives \(7<t,\ t^2<55\). With \(S=t^2-Z/X\) one gets
+\(147/(40q^4)<S<11/q^4\) by \(w\le1-e^{-2w}<2w\) at \(w=2-R\). Write \(T=q^2(x-t)\), \(\kappa=(t-1/t)/6\). Then
+\[
+ q^2(x^2-t^2)=(t^2-1)/3-(q^2+1/3)S>0,\qquad
+ 2t(\kappa-T)=T^2/q^2+(q^2+1/3)S.
+\]
+Thus \(0<T<\kappa<4/3\) and \(\kappa-T<q^{-2}\). It follows that
+\[
+ |Y-(tX-t-t^{-1})|<6/q^2,\qquad
+ |Z-t^2 X|<77/q^2 .
+ \tag{E}
+\]
+Indeed the first difference is \(6(T-\kappa)\) and the second is \(-SX\).
+
+\subsection{An explicit threshold for five polynomials}
+We specialize the construction of \cite{five} at the integer 2. All choices below are explicit.
+
+Assume \(B=\log b,\ L=\log B\ge2000\). Let \(n\) be the greatest multiple of 100 at most \(1.88 B/L\). Thus \(1.87B/L\le n\le1.88B/L\) and \(n>10^5\). Set
+\[
+ u=2.34n,\qquad v=1.26n,\qquad j_*=0.15n.
+\]
+Use polynomials \(A_1,A_2,A_3,A_4,A_5\) of degree at most \(n\) in the basis \(z^i/i!\) with integer coefficients. Write \(\lambda=(-1,0,1,-1,1)\), \(f_i=e^{\lambda_i z}A_i\). Impose zeros at zero of orders at least \(u,v,v\) respectively on
+\[
+ F=f_1+f_2+f_3,\qquad G=f_2+f_4,\qquad J=f_2+f_5.
+\]
+There is a nonzero tuple with all coefficients of absolute value at most \(e^{60n}\). Indeed the derivative equations have integer entries and row sums of absolute values at most \(3\cdot2^u\) by the binomial theorem. With \(M=\lfloor e^{60n}\rfloor\) the box \([0,M]^{5(n+1)}\) has more integer points than the at most \((1+6\cdot2^u M)^{4.86n}\) images, since \(4.86(60+2.34\log 2+\log(7)/n)<300\). Subtract two such points with identical images.
+
+\paragraph{Independence}
+
+Independent scalar exponential polynomials among the \(f_i\) have a nonzero Wronskian equal to an exponential times a polynomial of degree at most \(\ell n\) for \(\ell\) columns. This follows by factoring each exponential. Nonvanishing follows by changing the basis to germs with distinct orders at zero and using the Vandermonde determinant on these orders. A basis change multiplies the determinant by a nonzero constant. Each basis element of order \(w\) contributes at least \(\max(0,w-\ell+1)\) to the order of the Wronskian at zero.
+
+Distinct frequencies are independent over polynomials by growth on the positive real axis. Hence \(F\ne0\), since otherwise \(A_1=A_2=A_3=0\) and \(v>n\) forces the other two zero. All its three components are nonzero by the Wronskian bound \(u>2n+1\) for a span of dimension at most two. Also \(A_4,A_5\ne0\) since \(v>n\).
+
+If \(f_1=\alpha f_4\), then \(F-\alpha G-(1-\alpha)J=f_3-(1-\alpha)f_5\) has order at least \(v>n\). It vanishes identically since it is one exponential times a polynomial. The same reasoning starting with a dependence of \(f_3,f_5\) forces a dependence of \(f_1,f_4\). In either case the full dimension would be three. The independent \(F,G\) would give \(u+v-4>3n\), impossible. Thus all five are independent.
+
+Now \(F,G,J\) are independent and can be included in a basis. The Wronskian has order at least \(u+2v-12\) at zero, hence order at most \(5n-u-2v+12=0.14n+12\) at 2. Differentiate to its first nonzero derivative there. By the product rule at least one determinant of derivative rows of orders at most \(4+0.14n+12\le j_*\) is nonzero. Removing fixed exponential factors from columns shows that
+\[
+ \big((\partial+\lambda_i)^j A_i(2)\big)_{i=1}^5,\qquad 0\le j\le j_*,
+ \quad \partial=d/dz,
+\]
+span five dimensions.
+
+\paragraph{Integer values}
+
+Put \(D_{ij}=((\partial+\lambda_i)^j A_i)(2)\). Each \(n!D_{ij}\) is integral and \(|D_{ij}|\le e^{60n+2}2^j\). Thus for \(0\le j\le j_*\) the integers
+\[
+ I_j=n!(X D_{1j}+Y D_{2j}+Z D_{3j}-D_{4j}-D_{5j})
+\]
+differ from
+\[
+ n!\big(t X F^{(j)}(2)-tG^{(j)}(2)-t^{-1}J^{(j)}(2)\big)
+\]
+by at most \(2100 n! b^{-2} e^{60n+2}2^j\), by (E). Its logarithm is below \(-0.05 B\), using \(\log(n!)\le nL\le1.88B\) and \(n\le1.88B/2000\).
+
+For each form of order \(w\) the derivative of order \(i\) at zero is bounded by \(3e^{60n}2^i\). Its derivative of order \(j\) at 2 therefore has absolute value at most
+\[
+ 6 e^{60n} 2^j\,\frac{4^{w-j}}{(w-j)!}
+ \le 6e^{60n}2^j\exp(-0.99L(w-j)).
+\]
+Indeed the majorant tail has ratio below \(1/2\), and
+\(\log((w-j)/(4e))\ge L-\log L+\log(1.11\cdot1.87/(4e))>0.99L\).
+Since \(t X<64b^2\), the main term after multiplication by \(n!\) has log absolute value at most
+\[
+ \log(384)+2B+nL+61n-0.99L(2.19n)<-0.09B
+\]
+for the part involving \(F\). The other two parts together have log bound
+\(\log(60)+nL+61n-0.99L(1.11n)<-0.09B\).
+Here \(2B\le(2/1.87)nL\). Thus \(|I_j|<1\) for all the indicated \(j\). This makes \((X,Y,Z,-1,-1)\) orthogonal to a spanning set, a contradiction.
+
+\subsection{The continued-fraction range}
+We number regular continued fractions from index zero. For a convergent \(u_i/v_i\) of \(\xi\) with next complete quotient \(\alpha\), the determinant of consecutive columns is \(\pm1\), and
+\[
+ v_i^2|\xi-u_i/v_i|=1/(\alpha+v_{i-1}/v_i).
+\]
+These follow by the two-term recurrence and substitution of the tail. We use Legendre's criterion that a reduced fraction with normalized error below \(1/2\) is a convergent. Even convergents lie below an irrational target.
+
+Return to the assumptions of Section 4.1, now without the lower bound on \(L\). Put
+\[
+ U=(p-q)/2,\quad V=(p+q)/2,\quad g=\gcd(U,V),\quad
+ \tau=\tanh(1)=(t-1)/(t+1),\quad \lambda=(t-1/t)/12 .
+\]
+The integers \(U,V\) have opposite parity and \(g\) is odd. Write \(E=V^2(U/V-\tau)\). By direct expansion,
+\[
+ E=T/2+T^2/(2(t+1)q^2),\qquad
+ \lambda-E=\frac{(q^2+1/3)S-\tau T^2/q^2}{4t}.
+\]
+Section 4.1 gives \(0<\lambda-E<q^{-2}\), \(1/2<E<5/8\), using \(4/7<\lambda<5/8\) from the exponential series.
+
+\paragraph{Passage to Lambert's fraction}
+
+Write \(u_i/v_i=[0;1,3,\ldots,2i-1]\) with \(u_0/v_0=0/1\), the convergents of Lambert's continued fraction for \(\tanh(1)\) \cite{dlmf}. We give the short approximation argument explicitly. For a reduced fraction \(u/v=U/V\) choose \(i\) with \(v_i\le v<v_{i+1}\), taking \(i\ge1\). Its normalized absolute error is \(E/g^2<5/8\). Put \(\alpha=[2i+1;2i+3,\ldots]\) and \(\eta=v_{i-1}/v_i\).
+
+The integer \(|u v_i-vu_i|\) is less than \(5v_i/(8v)+v/v_{i+1}<2\) by the convergent error formula. Unless it is zero, unimodularity gives
+\((u,v)=l(u_i,v_i)\pm(u_{i-1},v_{i-1})\).
+In the minus case the normalized error is \((l-\eta)(\alpha+l)/(\alpha+\eta)\ge1\) since \(l-\eta\ge1\). In the plus case \(1\le l\le2i\) unless \(l=0\), which gives a previous convergent. The normalized error for \(l\ge1\) is
+\[
+ \frac{(l+\eta)(\alpha-l)}{\alpha+\eta}
+ \ge\frac{l(2i+1-l)}{2i+1}\ge2/3
+\]
+by monotonicity in both positive factors of the reciprocal sum. Hence \(u/v=u_h/v_h\), with odd \(h\) since it lies above \(\tau\). Its error is \(1/D_h\), where
+\[
+ t_h=2h+1,\qquad D_h=[t_h;t_h+2,\ldots]+v_{h-1}/v_h .
+\]
+Thus \(g=1\) is impossible as \(1/D_h<1/3<E\). Modulo two the convergent pairs repeat \((0,1),(1,1),(1,0)\), so opposite parity gives \(h\equiv3,5\bmod6\). In particular \(g\ge3,\ h\ge3\).
+
+\paragraph{A single continued fraction for all multipliers}
+
+Let \(G=g^2,\ s=t_h\). We have \(q=2gv_h/(x+1)>v_h/5\) and \(q\ge\max(100,h^3)\) since \(v_h\ge(2h-1)!!\ge5h^3\) for \(h\ge5\) by induction. By the two tails,
+\[
+ 1/(s+3)<D_h-s<1/(s-2)+1/(s+2)=2s/(s^2-4).
+\]
+With \(\delta=\lambda-E\) we have \(G=(\lambda-\delta)D_h\), and
+\[
+ 0<C=G(G/\lambda-s)=G(D_h-s-\delta D_h/\lambda)<3/2 .
+\]
+For positivity use \((s+1)(s+3)<(4/7)\max(100,h^3)^2\). For the upper bound use
+\((5/8)(1+2/45)(98/45)<3/2\) since \(s\ge7\).
+
+Because \(s\equiv7,11\bmod12\) and \(G\equiv1\bmod4\), write
+\[
+ \zeta=(1+1/\lambda)/4,\qquad
+ \frac{s+G}{4G}=\frac{P}{Q}\quad\text{in lowest terms},\qquad
+ d=G/Q .
+\]
+Then \(s=d(4P-Q)\), \(G=dQ\), and \(0<Q^2(\zeta-P/Q)=C/(4d^2)<3/(8d^2)\). By the ordinary Legendre criterion \(P/Q\) is an even convergent of \(\zeta\). Here and below the integer part has index zero. The number \(\zeta\) is irrational, for rationality would make \(e^2\) algebraic by the defining quadratic for \(\lambda\).
+
+For \(h\le10^{1000}\) we need only \(Q\le G<(5/8)(2h+2)<2\cdot10^{1000}\). The appendix program sums the odd exponential terms \(2^j/j!\) through \(j=1599\) to bound \(\sinh(2)\) from below and adds twice the next term for an upper bound. The ratios after that term are less than \(1/2\). Here \(\zeta=(1+6/\sinh(2))/4\). The program extracts 1,947 common digits for the resulting rational bounds on \(\zeta\), ending at the first denominator over the limit. At each of the 973 eligible even convergents it checks the strict positivity of \(\alpha_-=Q(Q\zeta_- -P)\) for the lower bound \(\zeta_-\), then tests all
+\[
+ 1\le d\le\left\lfloor\sqrt{3/(8\alpha_-)}\right\rfloor .
+\]
+Of 839 scales, none has \(dQ\) an odd square at least 9. The additional congruence on \(d(4P-Q)\) is unnecessary. This computation needs neither a lower bound on \(C\) beyond positivity nor a test for squarefree parts.
+
+For larger \(h\), \(b=(g(v_h+u_h)-1)/2\ge v_h\ge h!>(h/3)^h>10^{999\cdot10^{1000}}\) by integration of \(\log x\). This is in the range of Section 4.2. The same script tests every lower interval through \(b=499\) by exact subtraction from 2. It finds none in the gap. This completes (1) for total two.
+
+\sect{Separation from one}
+We follow the rescaling idea of \cite{lim} and use a second approximation at twice the hyperbolic argument. Euler's continued fraction is \(e=[2;1,2,1,1,4,1,1,6,1,\ldots]\), with successive blocks \(2h,1,1\) after the initial \(2,1\).
+
+Suppose \(b\ge200\) and \(|\Delta|\le1/(1000b^4)\), where \(\Delta=1-H(a,b)\). If \(a>b/2\), the upper integral bound gives \(H(a,b)\le 2/b+\log 2\), which rules out this error range. Thus \(2a\le b\). Set \(P=2b+1\), \(Q=2a-1\), \(x=P/Q\), \(g=\gcd(P,Q)\), and \(\kappa=(e-e^{-1})/6\). The lower integral bound gives
+\[
+a>(b+1)e^{-H(a,b)}=\frac{b+1}{e}\exp(\Delta)>\frac{b}{e},
+\]
+where the last inequality follows from \(\exp(\Delta)\ge1+\Delta\) and \((b+1)|\Delta|<1\). Hence \(b/2\le Q<b\), \(Q\ge100\), \(P>2Q\), and \(|\Delta|\le1/(1000Q^4)\).
+
+Put \(F=\tfrac12\log((3P^2+1)/(3Q^2+1))\). The increment calculation in Section 4.1 depends only on \(Q\ge100\), \(Q<b\) and \(P>2Q\). Thus \(0<Q^4(1-F)<1/10\), allowing \(1/1000\) for the assumed error.
+
+Thus \(S=e^2-e^{2F}\) satisfies \(0<S<2e^2(1-F)<8/(5Q^4)\). The exact relation between \(x\) and \(F\) gives
+\[
+Q^2(x^2-e^2)=\frac{e^2-1}{3}-(Q^2+1/3)S>0.
+\]
+Indeed the first term exceeds \(1\), and \((Q^2+1/3)S<2/Q^2\). It follows that \(x>e\) and \(Q^2(x-e)<\kappa<2/5\). Subtracting the two terms gives
+\[
+2e\big(\kappa-Q^2(x-e)\big)=Q^2(x-e)^2+(Q^2+1/3)S<3/Q^2.
+\]
+In particular,
+\[
+\kappa-\frac1{Q^2}<Q^2(x-e)<\kappa.
+\]
+By Legendre's criterion the reduced ratio \(p_n/q_n=(P/g)/(Q/g)\) is a convergent. Modulo two the first two pairs are \((0,1),(1,1)\). Each subsequent block of digits \(2h,1,1\) gives two pairs of mixed parity and returns to \((1,1)\). Thus both entries are odd exactly at \(n=3j+1\). The condition \(x>e\) forces \(n\) odd, hence \(j\) even. With \(\alpha_{n+1}\) the complete forward tail, write \(D_j=\alpha_{n+1}+q_{n-1}/q_n\). The convergent error identity gives \(Q^2(x-e)=g^2/D_j\). Define \(w(t)=(t+1)/(2t+1)\), the decreasing function coming from \([0;1,1,t]\). For \(j\ge1\) the forward tail after the first three terms is between \(2j+4\) and \(2j+5\). The corresponding backward tail is between \(2j\) and \(2j+1\). Consequently
+\[
+\begin{aligned}
+D_j^-&=2j+2+w(2j+5)+w(2j+1)\le D_j,\\
+D_j^+&=2j+2+w(2j+4)+w(2j)\ge D_j .
+\end{aligned}
+\]
+
+At \(j=0\) the backward ratio is 1.
+
+The small indices can also be checked directly. The factorial series through \(1/8!\), with its geometric tail bound, gives \(3917/10000<\kappa<3918/10000\). Hence \(\kappa-Q^{-2}>3916/10000\). For \(j=0\) we have \(7/2<D_0<4\), giving \(1<g^2<9\). For \(2\le j\le98\), the tail bounds give \(2j+3<D_j<2j+3+1/10\), so \(1<g^2<81\). This leaves \(g=3,5,7\). In these three cases the necessary inequalities
+\[
+\frac{10000g^2}{3918}-\frac1{10}<2j+3<\frac{10000g^2}{3916}
+\]
+put \(2j+3\) in \((22,23)\), \((63,64)\), or \((124,126)\), respectively. The integer \(125\) in the last interval is \(1\bmod4\), whereas \(2j+3\) is \(3\bmod4\).
+
+\subsection{Comparison of two denominator sequences}
+
+Put \(h=j+1\). It remains to rule out \(h\ge100\). Write \(U_h/V_h=[0;2,6,\ldots,4h-2]\), the \(h\)-th convergent to \(\tanh(1/2)\). The pairs \((V_h+U_h,V_h-U_h)\) and \((p_{3h-2},q_{3h-2})\) agree for \(h\ge1\). Both are \((3,1)\) at \(h=1\) and in each coordinate satisfy \(Z_{h+1}=(4h+2)Z_h+Z_{h-1}\), with the auxiliary pair \((1,1)\) at \(h=0\). For \(e\) this is the recurrence of its leaping convergents, or follows by grouping the three digits \(2h,1,1\). Also \(0<U_h/V_h\le1/2\). Since \(2h<D_j<2h+2\) and \(3916/10000<g^2/D_j<3918/10000\), we have \(h/2<g^2<h\) for \(h\ge100\). The two Lambert expansions follow from \cite{dlmf} at \(1/2\) and 1.
+
+Set
+\[
+X=\frac{3(P^2-Q^2)}8,\qquad Y=\frac{3(P^2+Q^2)+2}8.
+\]
+The oddness of \(P,Q\) makes \(X,Y\) integers, with \(0<X<Y\) and \(X/Y=\tanh F\). Put \(Q'=(3Q^2+1)/4\) and \(\tau=\tanh(1)\). The identity for the difference of the two hyperbolic tangents gives
+\[
+Y^2(\tau-X/Y)
+  =\frac{(Q')^2}{2}\,\frac{e^{2F}+1}{e^2+1}\,(e^2-e^{2F}).
+\]
+Here \(F<1\), \(e^2-e^{2F}<2e^2(1-F)\), \(e^2<8\), and \(Q'<(31/40)Q^2\). Thus \(0<Y^2(\tau-X/Y)<961/2000<1/2\). With \(d_0=\gcd(X,Y)\), Legendre's criterion makes \(X/Y\) in lowest terms a convergent of \(\tau=[0;1,3,5,\ldots]\). Denote its index by \(n\) and denominator by \(v_n=Y/d_0\). The next partial quotient is \(2n+1\). The standard convergent error identity yields \(v_n^2|\tau-X/Y|>1/(2n+3)\), so \(d_0^2<(2n+3)/2\).
+
+The two sequences of denominators can be compared uniformly. For the continued fraction with digits \(c(2i-1)\), let \(D_k(c)\) denote the denominator at index \(k\) and \(J_k(c)=\prod_{i=1}^k c(2i-1)\). The denominator recurrence makes \(D_k(c)/J_k(c)\) nondecreasing, with value \(1\) at indices \(0\) and \(1\). For \(i\ge2\), the ratio of consecutive normalized denominators is
+\[
+\frac{D_i(c)/J_i(c)}{D_{i-1}(c)/J_{i-1}(c)}
+=1+\frac{D_{i-2}(c)}{c(2i-1)D_{i-1}(c)}
+\le 1+\frac{1}{c^2(2i-1)(2i-3)}.
+\]
+Taking logarithms and using \(\log(1+t)\le t\) bounds \(\log(D_k(c)/J_k(c))\) by the telescoping sum \(\sum_{i=2}^k 1/[c^2(2i-1)(2i-3)]\le 1/(2c^2)\). Exponentiating gives
+\[
+J_k(c)\le D_k(c)\le \exp(1/(2c^2))J_k(c).
+\]
+Now \(v_{2h}=D_{2h}(1)\), \(V_h=D_h(2)\), and
+\[
+\frac{J_{2h}(1)}{J_h(2)^2}
+ =\prod_{i=1}^h\left(1-\frac{1}{4(2i-1)^2}\right).
+\]
+The product is between \(5/8\) and \(1\) because the sum of the subtracted terms is at most \(1/4+(1/4)\int_1^\infty(2t-1)^{-2}dt=3/8\). It follows that \(V_h^2/3<v_{2h}<2V_h^2\).
+
+In terms of the first convergent,
+\[
+Y=\frac{3g^2(V_h^2+U_h^2)+1}{4},\qquad
+\frac38 hV_h^2<Y<(h+1/4)V_h^2.
+\]
+But \(v_{2h+1}\ge(4h+1)v_{2h}>(h+1/4)V_h^2\), so \(v_n\le Y<v_{2h+1}\) gives \(n\le2h\). This bounds \(d_0^2<(2n+3)/2\le(5/2)h\). For \(h\ge100\),
+\[
+v_n=\frac{Y}{d_0}>\frac38\sqrt{\frac{2h}{5}}\,V_h^2>2V_h^2>v_{2h}.
+\]
+This contradicts \(n\le2h\) and completes (1).
+
+\sect{Stronger gaps on two bounded ranges}
+Return to disjoint solutions and the notation of Section 3.
+
+We claim the following one-sided bounds for the solutions under consideration.
+\[
+ \Delta>1/(C b^2),\quad
+ (C,b_{\max})=(16,10^{11})\ \text{or}\ (10000,10^{30}),
+ \quad 3000\le b\le b_{\max}.
+ \tag{3}
+\]
+Assume the contrary. Put \(t=e^m,\ p=2b+1,\ q=2a-1,\ x=p/q,\ \kappa=(t-t^{-1})/6\). The integral bound \(a\ge(b+1)/t\) gives \(b/5\le q<b\), so \(q\ge600\). The elementary centered-increment estimate from Section 4.1 gives
+\[
+ 3/(40q^4)<H(a,b)-R<1/(10q^4),\qquad
+ R=\tfrac12\log((3p^2+1)/(3q^2+1)).
+\]
+It used only \(q\ge100,\ p>2q\) for this difference. With \(S=t^2-e^{2R}\) we have
+\[
+ 3t^2/(40q^4)<S\le2t^2(\Delta+1/(10q^4)).
+\]
+Hence \(q^2(x^2-t^2)=(t^2-1)/3-(q^2+1/3)S>0\), since \((q^2+1/3)S<0.126t^2\) while \((1-t^{-2})/3>0.28\). For \(T=q^2(x-t)\) we obtain \(0<T<\kappa\) and
+\[
+ 2t(\kappa-T)=T^2/q^2+(q^2+1/3)S.
+\]
+In particular \(q<p/t\), whence \(q^2/b^2<4.002/t^2\). Using \(t<8,\ t>2.7\) gives
+\[
+ 0<\kappa-T<4.01/(t C)+2/q^2<2/C
+\]
+since \((q^2+1/3)t\Delta<4.01/(tC)\) and the remaining terms are bounded by \(((4/3)^2/(2t)+0.101t)/q^2<2/q^2\). The final inequality uses \(C\le10000\) and \(q\ge600\).
+
+For \(m=1\) take \((U,V)=(p,q)\) and \(\alpha=e\). For \(m=2\) take \((U,V)=((p-q)/2,(p+q)/2)\) and \(\alpha=\tanh(1)\). In both cases \(600\le V\le2b\), the gcd \(g=\gcd(U,V)\) is odd, and
+\[
+ \kappa/m-2/(m C)<V(U-\alpha V)<\kappa/m .
+ \tag{4}
+\]
+For \(m=1\) this is just the estimate for \(T\). For \(m=2\) use \(V(U-\alpha V)=T/2+T^2/(2(t+1)q^2)\) and \((q^2+1/3)S>\alpha T^2/q^2\) by \(T<4/3\) and \(t>7\).
+
+For \(m=1\) the normalized error for the reduced fraction is below \(1/2\), so Legendre's criterion applies. For \(m=2\) it is below \(5/8\), and the elementary argument in Section 4.3 applies. Thus \((U,V)=g(P,Q)\) for an upper convergent \(P/Q\) to \(\alpha\). Both coordinates must be odd at total one, and they must have opposite parity at total two.
+
+The function \texttt{gap()} in the appendix encloses \(e\) by its sum through \(1/160!\) with added error \(1/(80\cdot160!)\), which exceeds the remaining geometric majorant. It computes common continued-fraction digits for the induced bounds on \(\alpha\) through the first denominator above \(2b_{\max}\), checking signs exactly. It tests odd \(g\) in increasing order until the lower bound on \(g^2Q(P-\alpha Q)\) exceeds the upper bound on \(\kappa/m\). No scale with \(gQ\ge600\) meets (4). For the two cutoffs in ascending order it examines 5 and 15 scales at total one, 6 and 16 at total two, including the small denominators. This proves (3).
+
+\sect{Excluding large endpoints by divided differences}
+Assume \(b\ge10^8\). We give explicit constants for the prime-square method of \cite{ci,scale}.
+
+Write \(B=\log b\). Since \(s/d\le\Delta\le s/c\), we have \(d\le s/\Delta+s-1\). Combine \(s<b/2\) with (3) and (1) to get \(d\le A b^{r+1}\) with the following choices.
+
+\begin{center}
+\begin{tabular}{lrrl}\toprule
+Range & $r$ & $A$ & $W$\\\midrule
+$10^8\le b<10^{11}$ & 2 & 9 & $\lceil1.3B\rceil$\\
+$10^{11}\le b<10^{30}$ & 2 & 5001 & $\lceil1.3B\rceil$\\
+$10^{30}\le b$ & 4 & 501 & $\lceil2.6B\rceil$\\\bottomrule
+\end{tabular}
+\end{center}
+
+Let \(h\) be the least positive even integer with \(d h^r\ge2 b^{r+1}\). Then
+\[
+ h\le (4b^{r-1})^{1/r}+2,\qquad
+ d h^r\le 2^r A b^{r+1}.
+\]
+The first uses \(d>b^2/2\). For the second, if \(h>2\) then \(h\le2(h-2)\) and minimality gives the inequality since \(A\ge2\).
+
+By Dusart's bounds on \(\pi\) \cite[Thm.~6.9]{dusart}, the number of primes in \((b/2,b]\) exceeds \(0.44 b/B\). Indeed use the lower bound \(b/B\) and subtract at most
+\[
+ \frac{b}{2(B-\log 2)}\left(1+\frac{1.2762}{B-\log 2}\right),
+\]
+which is below \(0.56 b/B\) already at \(B=\log(10^8)\) and decreases relative to \(b/B\).
+
+Consider the windows \(x+h j,\ 0\le j<W\), with odd integer starts \(b/2-(W-1)h<x\le b\). Each band prime occurs \(W\) times. There are at most \(b/4+Wh/2+1\) starts. Since \(Wh/b<0.01\), the number of incidences exceeds \(r\) times the number of starts, by \(0.44W/B\ge0.572\) or \(1.144\), respectively. To check the width inequality use \(W\le1.36B\) for \(r=2\) and \(W\le2.62B\) for \(r=4\) with the upper bound for \(h\) at the left endpoint, then monotonicity of \(B b^{-1/r}\).
+
+Choose \(r+1\) band primes in one such window, at indices \(j_0<\cdots<j_r\). For values \(y_i\) define the divided difference and Vandermonde product by
+\[
+ [y]=\sum_i\frac{y_i}{\prod_{\ell\ne i}(j_i-j_\ell)},\qquad
+ V=\prod_{i<\ell}(j_\ell-j_i).
+\]
+For integer values \(V[y]\) is an integer. Apply this to (2). By the mean value theorem for divided differences (interpolate and apply Rolle's theorem \(r\) times), the difference of the values \(d/(x+h j_i)^2\) is between
+\[
+ (r+1)d h^r/b^{r+2}\quad\text{and}\quad
+ 2^{r+2}(r+1)d h^r/b^{r+2}
+\]
+since \(r\) is even. The contribution of the errors has magnitude at most \(2^{r+1}/(b r!)\), as the absolute denominators are at least \(i!(r-i)!\). Hence
+\[
+ 0<[N]\le\frac{2^{2r+2}(r+1)A+2^{r+1}/r!}{b}.
+\]
+Multiplying the right side by \(W^{r(r+1)/2}\) gives less than one in all three rows. For example replace \(W\) by \(1.36B\) or \(2.62B\) as appropriate. At the three lower endpoints the resulting upper bounds are less than \(0.28,0.40,0.11\), respectively, and decrease thereafter. As \(V<W^{r(r+1)/2}\), the integer \(V[N]\) is strictly between zero and one. This is impossible.
+
+\sect{Finite ranges and completion of the proof}
+\subsection{Nineteen bands}
+Suppose \(3000\le b<10^8\). By Sections 3 and 6 we need only \(b^2/2<d\le8b^3+b\). Consider primes in \((b/2,b]\).
+
+For a triple \(x<y<z\) of these primes put \(g=y-x,\ h=z-y,\ \delta=\gcd(g,h)\). Consider the integer \(h N_x-(g+h)N_y+g N_z\), a multiple of \(\delta\). By (2) and the constant sign of the errors it differs from the corresponding expression in \(d/p^2\) by at most \((g+h)/x\) in absolute value. The latter expression is \(gh(g+h)\) times the second divided difference, between \(3dgh(g+h)/z^4\) and \(3dgh(g+h)/x^4\). Thus the integer is strictly between zero and \(\delta\) whenever
+\[
+ \frac{z^4}{3ghx}<d<
+ \frac{(\delta x-g-h)x^3}{3gh(g+h)}.
+\]
+
+Use the table \texttt{ROWS} in the appendix. Its four columns give the band end, the start and step of a wide progression, and the start of a second progression of step 6.
+
+Each row covers the next consecutive band \([l,u]\), starting at 3000. It specifies two prime progressions \(x,x+k,x+2k\), the second with step 6. Trial division verifies each prime, and \(u/2<x<x+2k\le l\) puts them in the required interval throughout the band. Setting \(g=h=k\) above gives the strict exclusion
+\[
+ (x+2k)^4 < 3dk^2x,\qquad 6dk^2 < (x-2)x^3.
+\]
+Start with \(d_0=\lfloor l^2/2\rfloor+1\). For each progression the checker verifies the first inequality at \(d_0\), then excludes every integer through \(\lfloor((x-2)x^3-1)/(6k^2)\rfloor\) and advances to the next integer. After both progressions that integer exceeds \(8u^3+u\). The table ends at \(99{,}999{,}999\).
+
+\subsection{All remaining endpoints}
+
+The function \texttt{small()} tests \(b\le2999\). For each start \(a\) it adds \(1/a\) to the running sum in denominator \(\Lambda_b\). We need only \(H(a,b)<2\). Since \(0<\Delta<1\), the only possible total is \(\lfloor H(a,b)\rfloor+1\). Test \(1\le s<b\) with \(s<b/2\) when \(b\ge100\). If even the maximum \(s/(b+1)\) is too small, skip this start. Otherwise the integer \(d\) must lie in
+\[
+ \max(b+s,\lceil s/\Delta\rceil)\le d\le\lfloor s/\Delta\rfloor+s-1 .
+\]
+For \(b\ge100\) and \(a\) at most the largest prime \(P\le b\), this prime is above \(b/2\) and (2) holds for it. In this case the program also uses \(d\ge P(P-1)\), so \(\Delta\le s/(P(P-1)-s+1)\). It advances the lower end of the window to the next allowed residue when necessary, since \((d+P)\bmod P^2<s\). The remaining upper integers must divide \(\Lambda_b\). Summing their exact scaled reciprocals gives just the three disjoint solutions in the theorem.
+
+The search visits 115,364 windows and evaluates 268 exact upper sums. Its output in the order \((m,a,b,c,d)\) is
+\[
+ (1,2,3,6,6),\quad (1,3,6,20,20),\quad (2,1,3,6,6).
+\]
+Together with Section 3 this exhausts the table. \hfill\(\square\)
+
+\subsection{Certificate coverage}
+The first three routines test single-interval bounds. The remaining routines use the disjoint order \(b<c\).
+\begin{center}\small
+\begin{tabular}{lll}\toprule
+Routine & Scope & Result\\\midrule
+\texttt{short\_gaps} & $b<500$ at two, $200\le b<500$ at one & No gap violation\\
+\texttt{check\_convergents} & $Q\le2\cdot10^{1000}$ & 839 scales, largest 17\\
+\texttt{gap} & $b\le10^{11}$ and $b\le10^{30}$, $b\ge3000$ & 5, 15 and 6, 16 scales\\
+\texttt{prime\_gaps} & Sieve through 420,000 & Both prime tests pass\\
+\texttt{check} & $3000\le b<10^8$ & 38 prime triples\\
+\texttt{small} & $1\le b\le2999$ & Three disjoint pairs\\
+\bottomrule\end{tabular}
+\end{center}
+The small check at one is redundant. For the numerical margins in Section 7, use \(2.30<\log10<2.303\) and \(\log 2<0.694\), verifiable from the exponential series. At \(b=10^j\) for \(j=8,11,30\), bound \(W\) above by \(2.303j\) times \(1.36,1.36,2.62\), respectively. Then use \(h/b\le2\cdot10^{-\lfloor j/r\rfloor}+2\cdot10^{-j}\). The resulting upper bounds for \(V[N]\) are \(0.273,0.393,0.097\). Thus the rounding in the estimates leaves room in all three ranges.
+
+\section*{Provenance and limits}
+Dennis Canter directed this project. Codex prepared the present manuscript and programs. Three separate Codex sessions reviewed the underlying mathematical drafts and finite checks. The shorter progression table was prepared during synthesis. An earlier project review by Meta Muse (Wonder) concerned the total-one gap and singleton consequence only. These internal checks are distinct from human refereeing or machine verification of the full proof. The references below include working manuscripts and repositories. Their status and scope refer to the versions consulted on or before 24 December 2026.
+
+\clearpage
+\begin{thebibliography}{99}\normalsize
+\setlength{\itemsep}{7pt}
+\bibitem{eg} P. Erd\H os and R. L. Graham,
+\href{https://mathweb.ucsd.edu/~ronspubs/80_11_number_theory.pdf\#page=30}{\emph{Old and New Problems and Results in Combinatorial Number Theory}}, Monographies de L'Enseignement Math\'ematique 28 (1980), printed p.~34.
+\bibitem{nayak} R. Nayak, \href{https://drive.google.com/file/d/1xPjdOaIAuM9qoAhc9JXTzGLpzybF8arc/view}{\emph{A Research Note on Harmonic Sums over Two Integer Intervals}}, May 2026, Lemma 3.1 and Theorems 3.2, 4.1, 4.2.
+\bibitem{zera} Zeraoulia Rafik, \href{https://doi.org/10.13140/RG.2.2.10862.47684/1}{\emph{The singleton case of Erd\H os Problem 288}}, CRT reduction and smooth-number obstruction, version 1.
+\bibitem{lim} J. Lim and S. Steinerberger,
+\href{https://arxiv.org/abs/2405.11354v3}{\emph{On differences of two harmonic numbers}}, arXiv:2405.11354v3 (2024), Sections 2.3--2.5.
+\bibitem{ci} Continuable Intelligence, harmonic interval notes on
+\href{https://github.com/continuable-intelligence/continuable-intelligence-mathematical-results/tree/main/problems/harmonic-interval-second-floor}{the second continued fraction},
+\href{https://github.com/continuable-intelligence/continuable-intelligence-mathematical-results/tree/main/problems/harmonic-interval-region}{the unit-fraction range} and
+\href{https://github.com/continuable-intelligence/continuable-intelligence-mathematical-results/tree/main/problems/harmonic-interval-comparable}{comparable right endpoints}.
+\bibitem{five} Cinna Davis and OpenAI Codex project, \href{https://github.com/1337isnot1337/solved-conjectures/pull/1950}{fixed-total manuscript and checker}, PR 1950, five-polynomial argument credited to c1-06 in the \href{https://itsdavis.com/solved-conjectures/results/erdos-288-harmonic-intervals/audit/}{project audit}.
+\bibitem{davis} C. Davis and OpenAI Codex, \href{https://itsdavis.com/solved-conjectures/results/erdos-288-harmonic-intervals/}{\emph{A growing range of totals in Erd\H os and Graham's harmonic interval problem}}, 12 December 2026, \href{https://itsdavis.com/solved-conjectures/results/erdos-288-harmonic-intervals/proof/}{separation proof}, \href{https://itsdavis.com/}{itsdavis.com}.
+\bibitem{scale} Davis and OpenAI Codex project, \href{https://github.com/1337isnot1337/solved-conjectures/blob/144f8fec82f6b987229317c6ebe259113e10b0bc/research/erdos-288-harmonic-intervals/prime-square-separation.md}{prime-square separation}, revision 144f8fe.
+\bibitem{yuan} A. Yuan and Q. Gao, \href{https://github.com/AOZHIER/erdos-288-log-bounds/blob/5bbcef317977c13bb3721aa3ddaf579ff247ac94/manuscript/interpolation-separation.md}{interpolation manuscript} and \href{https://github.com/AOZHIER/erdos-288-log-bounds/tree/5bbcef317977c13bb3721aa3ddaf579ff247ac94/erdos288-singleton}{formal singleton development}, revision 5bbcef3. The growing-total claim is separate from the formal singleton theorem.
+\bibitem{che} jasonjche, \href{https://github.com/jasonjche/erdos-288/tree/9d532440a87cbc6b9e407305c593a08a34629967/results/moment-separation}{moment separation} and \href{https://github.com/jasonjche/erdos-288/tree/9d532440a87cbc6b9e407305c593a08a34629967/results/finite-classification}{finite classification draft}, revision 9d53244.
+\bibitem{rus} jrusakie, \href{https://github.com/jrusakie/erdos-288}{\emph{Spacing and multiplicity for integral pairs of harmonic intervals}}, Theorem 1.
+\bibitem{dusart} P. Dusart, \href{https://arxiv.org/pdf/1002.0442}{\emph{Estimates of some functions over primes without R.H.}}, arXiv:1002.0442, Proposition 6.8 and Theorem 6.9.
+\bibitem{dlmf} NIST Digital Library of Mathematical Functions, \href{https://dlmf.nist.gov/4.39.E1}{formula 4.39.1}, continued fraction for the hyperbolic tangent.
+\end{thebibliography}
+
+\clearpage
+\appendix
+\sect{Exact certificate}
+Run \texttt{python -I -B verify.py} with Python 3.10 or later. The source below is the full program. It uses only standard-library integers and rational arithmetic. Any failed assertion invalidates the run. For both continued-fraction searches, equal endpoint digits certify the next digit throughout the interval, since the complete-quotient map is monotone between consecutive integers. The order of the two tails may reverse. All error bounds use the original endpoints.
+
+\begingroup\fontsize{8.7}{10.4}\selectfont
+\verbatiminput{verify.py}
+\endgroup
+\end{document}

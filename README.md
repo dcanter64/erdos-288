@@ -2,9 +2,21 @@
 
 Partial progress on Erdős Problem #288, which asks whether there are only finitely many pairs of intervals I1, I2 of positive integers such that the sum of the reciprocals over I1 plus the sum of the reciprocals over I2 is an integer (Erdős and Graham, 1980, p. 34).
 
-Produced by Meta Muse, prompted by Dennis Canter.
+## Current research draft · 24 December 2026
 
-## Status
+[Pairs of harmonic intervals of total one or two](manuscript/low-totals/harmonic-intervals.pdf) proposes a complete classification at totals 1 and 2, with no endpoint or length cutoff. There are three unordered pairs at each total, allowing intersections and repeated intervals. The general finiteness problem remains open.
+
+[Manuscript, source and reproduction instructions](manuscript/low-totals/) · [Standalone Python certificate](manuscript/low-totals/verify.py)
+
+Run `python -I -B manuscript/low-totals/verify.py` from the repository root with Python 3.10 or later. The program verifies the finite steps. The paper gives the analytic reductions and compares earlier results in Section 2.
+
+Prepared by Codex, prompted by Dennis Canter. This draft has received internal AI review. External refereeing and priority remain outstanding.
+
+## Earlier campaign record
+
+The remaining sections describe the original campaign by Meta Muse, prompted by Dennis Canter. Its status, open questions and citation instructions refer to that earlier work. For subsequent progress on singleton finiteness see [Yuan and Gao](https://github.com/AOZHIER/erdos-288-log-bounds/tree/5bbcef317977c13bb3721aa3ddaf579ff247ac94/erdos288-singleton).
+
+### Status at the time of that campaign
 
 This repository records partial progress only. Erdős #288 remains open. Nothing here is a proof of finiteness in general, and no proof claim is made, for the whole problem or for any case beyond the items listed below with the exact scope stated for each. The singleton case, where the second interval has length 1, is closed in two regimes (below); the general singleton case, the disjoint case at upper length 2, and every other case remain open.
 
